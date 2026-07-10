@@ -1,12 +1,20 @@
 
-
-import express from "express";
+//import dotenv from "dotenv";
+import app from './app.js';
 import connectDB from "./db/index.js";
-const app=express();
 
-console.log("hello");
+//dotenv.config({path:'../.env'});
+console.log("hello")
 
-connectDB();
+connectDB()
+.then(()=>{
+    app.listen(process.env.PORT,()=>{
+       console.log(`server is running on ${process.env.PORT}`);
+    })
+})
+.catch((err)=>{
+     console.log ("mongodb connection error !! ", err);
+})
 
 
 // import mongoose from "mongoose";
